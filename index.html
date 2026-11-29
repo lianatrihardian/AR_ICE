@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AR System Analyst</title>
+<style>
+:root{--bg:#f2f7fd;--card:#fff;--tx:#0b1f3f;--mut:#51648a;--pri:#0b2a5b;--btn:#0b2a5b;--lt:#dcebfc;--cy:#06b6d4;--bd:#cfdcf0;--ok:#15803d;--no:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071427;--card:#0e2140;--tx:#e6f0ff;--mut:#9db3d6;--pri:#7cb4ff;--btn:#2f7de1;--lt:#12305c;--cy:#22d3ee;--bd:#1f3b6b;--ok:#4ade80;--no:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071427;--card:#0e2140;--tx:#e6f0ff;--mut:#9db3d6;--pri:#7cb4ff;--btn:#2f7de1;--lt:#12305c;--cy:#22d3ee;--bd:#1f3b6b;--ok:#4ade80;--no:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0b2a5b,#14498f);color:#fff;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;letter-spacing:.3px}.logo b{color:#67e8f9}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#cfe3ff;border:0;padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+nav button.on,nav button:hover{background:rgba(255,255,255,.16);color:#fff}
+main{max-width:1000px;margin:auto;padding:18px 16px 60px}
+section{display:none;animation:f .3s}section.on{display:block}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h1,h2,h3{color:var(--pri);margin:.2em 0 .4em;line-height:1.25}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{background:var(--btn);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:600}
+.btn.alt{background:transparent;color:var(--pri);border:1px solid var(--bd)}.btn:disabled{opacity:.45;cursor:default}
+.hero{background:linear-gradient(130deg,#0b2a5b,#1d62b8 70%,#0891b2);color:#fff;border-radius:16px;padding:24px}
+.hero h1{color:#fff;font-size:1.9rem}.hero p{color:#d6e8ff}.tag{color:#67e8f9;font-style:italic}
+.bar{height:10px;background:var(--lt);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7de1,#22d3ee);transition:width .5s}
+.chip{display:inline-block;background:var(--lt);color:var(--pri);border-radius:99px;padding:2px 10px;font-size:12.5px;margin:2px 4px 2px 0}
+.mut{color:var(--mut);font-size:14px}
+.stage{position:relative;min-height:340px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#12376b,#071b38);display:grid;grid-template:1fr 1fr 1fr/1fr 1fr 1fr;place-items:center;padding:10px}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hub{grid-area:2/2;z-index:1;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:12px;color:#fff;background:#0b2a5b;border:2px solid #22d3ee;animation:p 2.4s infinite}
+@keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.5)}50%{box-shadow:0 0 0 16px rgba(34,211,238,0)}}
+.act{z-index:1;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;border:1px solid #67e8f9;border-radius:14px;padding:10px 8px;font:inherit;font-size:13px;transition:.25s;backdrop-filter:blur(4px)}
+.act span{display:block;font-size:26px}.act.on{background:#22d3ee;color:#04223f;transform:scale(1.14);box-shadow:0 0 22px #22d3ee}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:0 0 auto}
+svg.d{width:100%;height:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+svg text{fill:var(--tx);font:12px system-ui,sans-serif}svg .e{fill:var(--lt);stroke:var(--pri);stroke-width:1.4;cursor:pointer}svg .ln{stroke:var(--mut);stroke-width:1.4;fill:none}
+svg .sb{fill:none;stroke:var(--pri);stroke-width:1.5}svg .ac{stroke:var(--pri);stroke-width:2;fill:none;cursor:pointer}
+svg g.dim{opacity:.22}svg g.hl .e{fill:#22d3ee}svg g{transition:opacity .25s}svg .lane{fill:var(--lt);opacity:.35}
+.chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--btn);color:#fff}.m.b{align-self:flex-start;background:var(--lt)}
+.row{display:flex;gap:8px}.row input{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.s{border-color:var(--cy);background:var(--lt)}.opt.ok{border-color:var(--ok)}.opt.no{border-color:var(--no)}
+.fb{padding:10px 12px;border-radius:10px;margin-top:10px;background:var(--lt)}.good{color:var(--ok)}.bad{color:var(--no)}
+</style></head><body>
+<header><div class="in"><div class="logo">🛰️ AR <b>SYSTEM ANALYST</b></div>
+<nav id="nav"><button data-s="dash">Dashboard</button><button data-s="ar">AR Explorer</button><button data-s="uml">UML</button><button data-s="ai">AI Tutor</button><button data-s="ch">Tantangan</button></nav></div></header>
+<main>
+<section id="dash"><div class="hero"><h1>AR System Analyst</h1><p class="tag">Explore, Analyze, and Design Information Systems</p>
+<p>Berperanlah sebagai System Analyst: pahami masalah, kenali aktor, pelajari Use Case dan Activity Diagram, lalu uji pemahamanmu. Mata kuliah Analisis dan Perancangan Sistem Informasi (APSI), S1 Sistem Informasi.</p>
+<button class="btn" style="background:#22d3ee;color:#04223f" onclick="go('ar')">Mulai Pembelajaran →</button></div>
+<div class="card"><h3>Progres pembelajaran: <span id="pt">0%</span></h3><div class="bar"><i id="pb"></i></div><p class="mut" id="pl"></p></div>
+<div class="card"><h3>Studi kasus: Sistem Informasi Akademik Sekolah</h3><p>Sekolah masih mengelola data akademik secara manual. Masalah yang dihadapi:</p>
+<ol><li>Guru mencatat presensi secara manual.</li><li>Tata usaha mengelola data siswa dan akademik pada dokumen terpisah.</li><li>Siswa kesulitan memperoleh jadwal dan nilai.</li><li>Kepala sekolah butuh laporan akademik yang cepat.</li><li>Terjadi duplikasi data dan keterlambatan informasi.</li></ol></div>
+<div class="grid"><div class="card"><h3>🤝 Gotong royong</h3><p class="mut">Guru, tata usaha, siswa, dan kepala sekolah saling terhubung. Diterapkan pada AR Explorer dan urutan aktivitas.</p></div>
+<div class="card"><h3>🗣️ Musyawarah</h3><p class="mut">Pertimbangkan kebutuhan tiap aktor sebelum menentukan use case. Diterapkan pada UML dan AI Tutor.</p></div>
+<div class="card"><h3>🔐 Amanah</h3><p class="mut">Tanggung jawab menjaga data siswa. Diterapkan pada kebutuhan nonfungsional dan tantangan.</p></div></div>
+<div class="card"><h3>Status fitur (jujur)</h3><span class="chip">AR Explorer: simulasi interaktif + kamera sebagai latar, belum deteksi marker</span><span class="chip">AI Tutor: mode demo (respons simulasi)</span><span class="chip">UML &amp; Tantangan: aktif penuh</span></div></section>
+
+<section id="ar"><h2>AR System Explorer</h2><p class="mut">Pilih aktor untuk melihat peran dan aktivitasnya. Kamera bersifat opsional sebagai latar; ini <b>belum</b> AR berbasis marker.</p>
+<div class="stage" id="stage"><video id="vid" autoplay playsinline muted hidden></video>
+<button class="act" style="grid-area:1/2" data-a="guru"><span>👩‍🏫</span>Guru</button>
+<button class="act" style="grid-area:2/1" data-a="admin"><span>🗂️</span>Admin / TU</button>
+<button class="act" style="grid-area:2/3" data-a="siswa"><span>🎒</span>Siswa</button>
+<button class="act" style="grid-area:3/2" data-a="kepsek"><span>🏫</span>Kepala Sekolah</button>
+<div class="hub">Sistem<br>Informasi<br>Akademik</div></div>
+<div class="row" style="margin-top:8px"><button class="btn alt" id="cam">📷 Aktifkan kamera</button><span class="mut" id="camn"></span></div>
+<div class="card" id="ainfo"><p class="mut">Pilih salah satu aktor pada visualisasi di atas.</p></div></section>
+
+<section id="uml"><h2>Visualisasi UML</h2><div class="tabs"><button class="btn" id="t1">Use Case Diagram</button><button class="btn alt" id="t2">Activity Diagram</button></div>
+<div id="uc"><svg class="d" id="svgU" viewBox="0 0 640 420"></svg></div>
+<div id="ad" hidden><svg class="d" id="svgA" viewBox="0 0 600 540" style="max-width:600px;display:block;margin:auto"></svg></div>
+<div class="card" id="uinfo"><p class="mut">Klik aktor atau use case untuk melihat penjelasan dan hubungannya.</p></div></section>
+
+<section id="ai"><h2>AI System Analyst Assistant</h2><p class="mut" id="mode"></p>
+<div class="card"><div class="chat" id="chat"></div>
+<div id="sug" style="margin:8px 0"></div>
+<div class="row"><input id="inp" placeholder="Tulis pertanyaan atau jawabanmu…"><button class="btn" id="send">Kirim</button></div></div></section>
+
+<section id="ch"><h2>Interactive Challenge</h2><div class="card" id="cbox"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const seen=new Set();let done=false;
+function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));if(id!=='dash')seen.add(id);prog();window.scrollTo(0,0)}
+function prog(){const p=Math.round((seen.size*20)+(done?20:0));$('#pt').textContent=p+'%';$('#pb').style.width=p+'%';$('#pl').textContent='Dikunjungi: '+[...seen].map(x=>({ar:'AR Explorer',uml:'UML',ai:'AI Tutor',ch:'Tantangan'}[x])).join(', ')+(done?' · Tantangan selesai':'')}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+/* AR Explorer */
+const A={guru:['👩‍🏫','Guru','Mengajar dan mencatat kehadiran serta nilai siswa.',['Login dan memilih kelas','Menginput presensi','Menginput nilai'],'Gotong royong: data presensi guru menjadi bahan laporan kepala sekolah dan informasi bagi siswa.'],
+admin:['🗂️','Admin / Tata Usaha','Mengelola data induk sekolah agar satu sumber data dipakai bersama.',['Mengelola data siswa','Mengelola jadwal pelajaran','Menjaga keakuratan data'],'Amanah: menjaga kerahasiaan dan kebenaran data siswa.'],
+siswa:['🎒','Siswa','Pengguna informasi akademik yang membutuhkan akses cepat.',['Melihat jadwal','Melihat nilai','Memantau kehadiran'],'Musyawarah: kebutuhan siswa akan informasi yang mudah diakses perlu dipertimbangkan saat merancang.'],
+kepsek:['🏫','Kepala Sekolah','Mengambil keputusan berdasarkan laporan akademik.',['Melihat laporan akademik','Memantau rekap kehadiran dan nilai'],'Gotong royong: laporan hanya akurat jika semua aktor menjalankan perannya.']};
+$$('.act').forEach(b=>b.onclick=()=>{$$('.act').forEach(x=>x.classList.remove('on'));b.classList.add('on');const a=A[b.dataset.a];
+$('#ainfo').innerHTML=`<h3>${a[0]} ${a[1]}</h3><p>${a[2]}</p><b>Aktivitas dalam sistem</b><ul>${a[3].map(t=>`<li>${t}</li>`).join('')}</ul><p class="chip">${a[4]}</p>`});
+let stream=null;$('#cam').onclick=async()=>{const v=$('#vid');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;v.hidden=true;$('#cam').textContent='📷 Aktifkan kamera';$('#camn').textContent='';return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;v.hidden=false;$('#cam').textContent='Matikan kamera';$('#camn').textContent='Kamera aktif sebagai latar. Deteksi marker belum aktif.'}catch(e){$('#camn').textContent='Kamera tidak tersedia/ditolak. Visualisasi interaktif tetap dapat dipakai.'}};
+
+/* UML */
+const NS='http://www.w3.org/2000/svg';
+const ACT=[['admin','Admin / TU',50,120],['guru','Guru',50,300],['siswa','Siswa',590,170],['kepsek','Kepala Sekolah',590,310]];
+const UC=[['login','Login',320,45,'Memverifikasi identitas pengguna sebelum mengakses fitur.'],['presensi','Input Presensi',225,115,'Guru mencatat kehadiran siswa per kelas dan tanggal. Meng-include Login.'],['nilai','Input Nilai',225,185,'Guru memasukkan nilai siswa.'],['datasiswa','Kelola Data Siswa',225,255,'Admin menambah, mengubah, dan menjaga data siswa (amanah).'],['jadwal','Kelola Jadwal',225,325,'Admin menyusun dan memperbarui jadwal pelajaran.'],['lihatjadwal','Lihat Jadwal',415,150,'Siswa mengakses jadwal pelajaran.'],['lihatnilai','Lihat Nilai',415,220,'Siswa melihat nilai miliknya.'],['laporan','Lihat Laporan Akademik',415,320,'Kepala sekolah melihat rekap kehadiran dan nilai untuk pengambilan keputusan.']];
+const LK=[['admin','datasiswa'],['admin','jadwal'],['guru','presensi'],['guru','nilai'],['siswa','lihatjadwal'],['siswa','lihatnilai'],['kepsek','laporan']];
+const ae=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const su=$('#svgU');
+ae('rect',{x:125,y:10,width:390,height:400,rx:10,class:'sb'},su);ae('text',{x:320,y:28,'text-anchor':'middle','font-weight':'700'},su).textContent='Sistem Informasi Akademik Sekolah';
+const P=Object.fromEntries([...ACT,...UC.map(u=>[u[0],u[1],u[2],u[3]])].map(x=>[x[0],[x[2],x[3]]]));
+const gs={};
+LK.forEach(l=>{const g=ae('g',{},su);ae('line',{x1:P[l[0]][0],y1:P[l[0]][1]-20,x2:P[l[1]][0],y2:P[l[1]][1],class:'ln'},g);gs[l.join('>')]=g});
+const inc=ae('g',{},su);ae('path',{d:'M225,93 L300,62',class:'ln','stroke-dasharray':'5 3','marker-end':'url(#ar)'},inc);ae('text',{x:222,y:70},inc).textContent='«include»';
+const df=ae('defs',{},su);const mk=ae('marker',{id:'ar',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'},df);ae('path',{d:'M0,0 L8,4 L0,8',fill:'none',stroke:'currentColor','stroke-width':1.3},mk);
+const ge={};
+UC.forEach(u=>{const g=ae('g',{},su);ae('ellipse',{cx:u[2],cy:u[3],rx:85,ry:22,class:'e'},g);ae('text',{x:u[2],y:u[3]+4,'text-anchor':'middle'},g).textContent=u[1];g.onclick=()=>pick(u[0]);ge[u[0]]=g});
+ACT.forEach(a=>{const g=ae('g',{},su),[x,y]=[a[2],a[3]];ae('circle',{cx:x,cy:y-30,r:9,class:'ac'},g);ae('path',{d:`M${x},${y-21} V${y+10} M${x-16},${y-10} H${x+16} M${x},${y+10} L${x-13},${y+30} M${x},${y+10} L${x+13},${y+30}`,class:'ac'},g);
+ae('text',{x,y:y+46,'text-anchor':'middle','font-weight':'700'},g).textContent=a[1];g.onclick=()=>pick(a[0]);ge[a[0]]=g});
+function pick(id){const rel=new Set([id]);const rl=LK.filter(l=>l.includes(id));rl.forEach(l=>l.forEach(x=>rel.add(x)));
+if(id==='presensi'||id==='login')rel.add('presensi'),rel.add('login');
+Object.entries(ge).forEach(([k,g])=>{g.classList.toggle('dim',!rel.has(k));g.classList.toggle('hl',k===id)});
+Object.entries(gs).forEach(([k,g])=>g.classList.toggle('dim',!k.split('>').every(x=>rel.has(x))||!k.includes(id)));
+inc.classList.toggle('dim',!(id==='presensi'||id==='login'));
+const a=ACT.find(x=>x[0]===id),u=UC.find(x=>x[0]===id);
+$('#uinfo').innerHTML=a?`<h3>Aktor: ${a[1]}</h3><p>Terhubung (asosiasi) dengan use case: <b>${rl.map(l=>UC.find(x=>x[0]===l[1])[1]).join(', ')}</b>. Satu aktor dapat memiliki banyak use case.</p><p class="chip">Musyawarah: tanyakan, apa kebutuhan ${a[1]} terhadap sistem?</p>`:`<h3>Use case: ${u[1]}</h3><p>${u[4]}</p><p>Aktor terkait: <b>${rl.map(l=>ACT.find(x=>x[0]===l[0])[1]).join(', ')||'— (di-include oleh Input Presensi)'}</b>.</p>`}
+/* Activity */
+const N=[['s','start','',45,'Titik awal proses presensi.'],['g','act','Login',100,'Guru memasukkan akun untuk masuk ke sistem.'],['s','act','Verifikasi akun',160,'Sistem memeriksa kredensial guru.'],['g','act','Pilih kelas & tanggal',220,'Guru menentukan kelas dan tanggal presensi.'],['g','act','Input presensi',280,'Guru mengisi status hadir, izin, sakit, atau alpa.'],['g','dec','Data lengkap?',345,'Percabangan (decision): jika belum lengkap, kembali menginput presensi.'],['s','act','Simpan presensi',410,'Sistem menyimpan data presensi ke basis data terpusat.'],['s','act','Perbarui rekap',465,'Sistem memperbarui rekap kehadiran sehingga siswa dan kepala sekolah dapat melihatnya (gotong royong).'],['s','end','',515,'Titik akhir proses.']];
+const sa=$('#svgA'),X={g:150,s:450},H={start:9,act:17,dec:24,end:11};
+ae('rect',{x:0,y:0,width:300,height:540,class:'lane'},sa);ae('text',{x:150,y:16,'text-anchor':'middle','font-weight':'700'},sa).textContent='Guru';ae('text',{x:450,y:16,'text-anchor':'middle','font-weight':'700'},sa).textContent='Sistem';ae('line',{x1:300,y1:0,x2:300,y2:540,class:'ln'},sa);
+const d2=ae('defs',{},sa);const m2=ae('marker',{id:'ar2',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'},d2);ae('path',{d:'M0,0 L8,4 L0,8',fill:'none',stroke:'currentColor','stroke-width':1.3},m2);
+for(let i=0;i<N.length-1;i++){const a=N[i],b=N[i+1],x1=X[a[0]],x2=X[b[0]],y1=a[3]+H[a[1]],y2=b[3]-H[b[1]],m=(y1+y2)/2;ae('path',{d:x1===x2?`M${x1},${y1} V${y2}`:`M${x1},${y1} V${m} H${x2} V${y2}`,class:'ln','marker-end':'url(#ar2)'},sa)}
+ae('path',{d:'M88,345 H30 V280 H75',class:'ln','marker-end':'url(#ar2)'},sa);ae('text',{x:36,y:338},sa).textContent='Tidak';ae('text',{x:158,y:381},sa).textContent='Ya';
+N.forEach(n=>{const x=X[n[0]],y=n[3],g=ae('g',{style:'cursor:pointer'},sa);
+if(n[1]==='start')ae('circle',{cx:x,cy:y,r:9,fill:'currentColor'},g);else if(n[1]==='end'){ae('circle',{cx:x,cy:y,r:11,class:'ac'},g);ae('circle',{cx:x,cy:y,r:6,fill:'currentColor'},g)}
+else if(n[1]==='dec')ae('polygon',{points:`${x},${y-24} ${x+62},${y} ${x},${y+24} ${x-62},${y}`,class:'e'},g);else ae('rect',{x:x-75,y:y-17,width:150,height:34,rx:17,class:'e'},g);
+if(n[2])ae('text',{x,y:y+4,'text-anchor':'middle'},g).textContent=n[2];
+g.onclick=()=>{$('#uinfo').innerHTML=`<h3>${n[2]||(n[1]==='start'?'Mulai':'Selesai')}</h3><p>${n[4]}</p><p class="mut">Jalur (swimlane): ${n[0]==='g'?'Guru':'Sistem'}</p>`}});
+$('#svgU').style.color=$('#svgA').style.color='var(--pri)';
+$('#t1').onclick=()=>{$('#uc').hidden=false;$('#ad').hidden=true;$('#t1').className='btn';$('#t2').className='btn alt'};
+$('#t2').onclick=()=>{$('#uc').hidden=true;$('#ad').hidden=false;$('#t2').className='btn';$('#t1').className='btn alt'};
+
+/* AI Tutor */
+const API_ENDPOINT='';/* isi dengan URL backend Anda, mis. /api/chat; API key hanya di server */
+$('#mode').textContent=API_ENDPOINT?'Terhubung ke backend AI.':'Mode demo: respons berikut disimulasikan dengan aturan kata kunci, bukan Generative AI sungguhan. Hubungkan backend untuk AI nyata.';
+const KB=[[/non.?fungsional|beda|perbedaan/,'Kebutuhan fungsional menjelaskan APA yang dilakukan sistem (mis. guru menginput presensi). Nonfungsional menjelaskan BAGAIMANA kualitasnya (kecepatan, keamanan, kemudahan).\n\nCoba: “Data siswa hanya bisa diubah pengguna berwenang” termasuk yang mana, dan kaitannya dengan nilai amanah?'],
+[/aktor/,'Aktor adalah pihak di luar sistem yang berinteraksi langsung dengannya. Lihat studi kasus: siapa yang menginput, mengelola, mencari, atau membutuhkan informasi akademik?\n\nSebutkan satu aktor beserta alasannya, nanti saya beri umpan balik.'],
+[/guru/,'Petunjuk: apa yang guru lakukan terhadap data presensi dan nilai? Apakah ia hanya membaca, atau juga mengisi? Dari jawabanmu, tentukan use case guru.'],
+[/presensi|absen/,'Alurnya dimulai dari login guru. Menurutmu, langkah apa yang harus dilakukan sebelum menginput presensi, dan kapan data layak disimpan? Cek jawabanmu pada tab Activity Diagram.'],
+[/beberapa|satu aktor|banyak use case/,'Ya, satu aktor boleh memiliki banyak use case, dan satu use case boleh dipakai beberapa aktor. Pada diagram, pilih aktor Admin dan hitung use case-nya. Berapa jumlahnya?'],
+[/use ?case/,'Use case adalah fungsi sistem yang memberi nilai bagi aktor, ditulis dengan kata kerja. Mulai dari tiap aktor: apa tujuan utama yang ingin ia capai? Itu calon use case-mu.'],
+[/activity|aktivitas|alur/,'Activity Diagram menggambarkan urutan aktivitas dari titik awal sampai akhir, dengan percabangan jika ada keputusan. Coba urutkan aktivitas presensi, lalu uji pada tab Tantangan nomor 5.'],
+[/include|extend/,'«include» berarti use case wajib memanggil use case lain (Input Presensi meng-include Login). «extend» bersifat opsional/kondisional. Mengapa login cocok sebagai include?']];
+const chat=$('#chat');function msg(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=1e5}
+msg('Halo! Saya tutor virtual APSI. Saya akan memandu dengan petunjuk dan pertanyaan, bukan memberi jawaban jadi. Mau mulai dari mana?','b');
+['Siapa saja aktor dalam sistem?','Apa beda kebutuhan fungsional dan nonfungsional?','Bagaimana alur presensi?','Apakah satu aktor dapat memiliki beberapa use case?'].forEach(q=>{const b=document.createElement('button');b.className='chip';b.style.cssText='border:0;cursor:pointer';b.textContent=q;b.onclick=()=>{$('#inp').value=q;send()};$('#sug').appendChild(b)});
+async function send(){const t=$('#inp').value.trim();if(!t)return;$('#inp').value='';msg(t,'u');
+if(API_ENDPOINT){try{const r=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});msg((await r.json()).reply,'b')}catch(e){msg('Backend tidak dapat dihubungi.','b')}return}
+setTimeout(()=>{const k=KB.find(x=>x[0].test(t.toLowerCase()));msg(k?k[1]:(/menurut|jawab|saya (pikir|kira)/i.test(t)||t.length>60?'Terima kasih sudah menalar. Bagian yang sudah baik: kamu mengaitkan ke studi kasus. Untuk memperdalam: sebutkan aktor dan fungsi yang mendukung argumenmu. (Umpan balik demo, bukan penilaian AI.)':'Pertanyaan menarik. Coba kaitkan dengan studi kasus: aktor siapa dan masalah apa yang terkait? Beri satu dugaanmu dulu.'),'b')},450)}
+$('#send').onclick=send;$('#inp').onkeydown=e=>{if(e.key==='Enter')send()};
+
+/* Challenge */
+const CH=[{v:'Gotong royong',q:'1. Apa akar masalah utama pada studi kasus?',t:'s',o:['Guru kurang disiplin','Data dikelola manual dan terpisah sehingga duplikat dan informasi terlambat','Sekolah belum punya media promosi','Siswa malas membuka informasi'],a:[1],e:'Presensi manual, dokumen terpisah, duplikasi, dan keterlambatan bermuara pada data yang tidak terintegrasi.'},
+{v:'Musyawarah',q:'2. Pilih semua aktor yang berinteraksi langsung dengan sistem.',t:'m',o:['Admin / Tata Usaha','Guru','Siswa','Kepala Sekolah','Penjual kantin'],a:[0,1,2,3],e:'Empat aktor tersebut menggunakan sistem; penjual kantin tidak ada dalam kebutuhan studi kasus.'},
+{v:'Amanah',q:'3. Pilih semua kebutuhan FUNGSIONAL.',t:'m',o:['Guru dapat menginput presensi','Data siswa hanya dapat diubah oleh pengguna berwenang','Kepala sekolah dapat melihat laporan akademik','Sistem merespons kurang dari 3 detik'],a:[0,2],e:'Opsi 2 adalah kebutuhan keamanan (nonfungsional, wujud amanah) dan opsi 4 adalah kinerja (nonfungsional).'},
+{v:'Musyawarah',q:'4. Use case “Kelola Data Siswa” seharusnya dihubungkan ke aktor…',t:'s',o:['Admin / Tata Usaha','Siswa','Kepala Sekolah'],a:[0],e:'Tata usaha bertanggung jawab atas data induk siswa. Siswa dan kepala sekolah hanya membaca informasinya.'},
+{v:'Gotong royong',q:'5. Urutkan aktivitas presensi: klik item sesuai urutan yang benar.',t:'o',o:['Guru login','Sistem memverifikasi akun','Guru memilih kelas dan tanggal','Guru menginput presensi','Guru menyimpan data presensi','Sistem memperbarui rekap kehadiran'],e:'Verifikasi akun mendahului pemilihan kelas, dan rekap diperbarui setelah data tersimpan, sehingga semua aktor menerima informasi terkini.'}];
+let ci=0,sc=0,sel=[],ans=false,ord=[];
+function rc(){const c=CH[ci],b=$('#cbox');ans=false;sel=[];
+if(c.t==='o'&&!c.sh){c.sh=c.o.map((x,i)=>i).sort(()=>Math.random()-.5)}
+b.innerHTML=`<span class="chip">Nilai: ${c.v}</span> <span class="chip">Skor: ${sc}/100</span><h3>${c.q}</h3><div id="ops"></div><div id="fb"></div><button class="btn" id="chk" style="margin-top:8px">Periksa jawaban</button>`;
+const ops=$('#ops');
+if(c.t==='o'){ord=[];const draw=()=>{ops.innerHTML='<p class="mut">Urutan kamu: '+(ord.length?ord.map((i,n)=>`${n+1}) ${c.o[i]}`).join(' → '):'(kosong)')+'</p>';c.sh.forEach(i=>{const e=document.createElement('button');e.className='opt'+(ord.includes(i)?' s':'');e.textContent=c.o[i];e.disabled=ans;e.onclick=()=>{ord.includes(i)?ord.splice(ord.indexOf(i),1):ord.push(i);draw()};ops.appendChild(e)})};draw();c.draw=draw}
+else c.o.forEach((t,i)=>{const e=document.createElement('button');e.className='opt';e.textContent=t;e.onclick=()=>{if(ans)return;if(c.t==='s')sel=[i];else sel.includes(i)?sel.splice(sel.indexOf(i),1):sel.push(i);$$('.opt').forEach((x,j)=>x.classList.toggle('s',sel.includes(j)))};ops.appendChild(e)});
+$('#chk').onclick=()=>{if(ans){if(ci<CH.length-1){ci++;rc()}else fin();return}
+let ok;if(c.t==='o')ok=ord.length===c.o.length&&ord.every((v,i)=>v===i);else ok=sel.length===c.a.length&&c.a.every(x=>sel.includes(x));
+ans=true;if(ok)sc+=20;if(c.t==='o')c.draw();else $$('.opt').forEach((x,j)=>{if(c.a.includes(j))x.classList.add('ok');else if(sel.includes(j))x.classList.add('no')});
+$('#fb').innerHTML=`<div class="fb"><b class="${ok?'good':'bad'}">${ok?'✔ Benar (+20)':'✘ Belum tepat'}</b><br>${c.e}${ok?'':(c.t==='o'?'<br>Urutan benar: '+c.o.join(' → '):'')}</div>`;
+$('#chk').textContent=ci<CH.length-1?'Soal berikutnya →':'Lihat hasil'}}
+function fin(){done=true;prog();$('#cbox').innerHTML=`<h3>Hasil: ${sc}/100</h3><p>${sc>=80?'Luar biasa! Pemahamanmu sudah kuat. Lanjutkan dengan merancang use case untuk fitur baru.':sc>=60?'Bagus. Tinjau kembali bagian yang masih salah di tab UML dan tanyakan ke AI Tutor.':'Tetap semangat. Jelajahi AR Explorer dan UML terlebih dahulu, lalu coba lagi.'}</p><p class="mut">Gotong royong, musyawarah, dan amanah menjadi dasar tiap soal: sistem yang baik lahir dari kerja sama, mendengar kebutuhan semua aktor, dan menjaga data dengan tanggung jawab.</p><button class="btn" onclick="ci=0;sc=0;CH.forEach(c=>delete c.sh);rc()">Ulangi</button>`}
+rc();go('dash');
+</script></body></html>
